@@ -321,15 +321,60 @@ html[dir="rtl"] .invite-card small { letter-spacing: normal; }
   58%, 75% { opacity: .82; }
   95%, 100% { opacity: 0; background-position: 0 0; }
 }
+.invite-network .invite-tracer { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .invite-shell::before, .invite-shell::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  }
+  .invite-shell::before {
+    background: radial-gradient(ellipse at 50% 48%, transparent 32%, #110c13 100%),
+                repeating-linear-gradient(0deg, transparent 0 27px, #f7556518 27px 28px),
+                repeating-linear-gradient(90deg, transparent 0 27px, #f7556518 27px 28px);
+    mask-image: radial-gradient(ellipse at 50% 50%, transparent 18%, #000 78%);
+    animation: invite-background-grid 8s linear infinite;
+  }
+  .invite-shell::after {
+    background: linear-gradient(0deg, transparent 43%, #fb52653b 49%, #fc68773d 50%, #ff3b591a 50.3%, transparent 55%);
+    background-size: 100% 230%;
+    mask-image: linear-gradient(90deg, #000, #0004 32%, transparent 50%, #0004 68%, #000);
+    animation: invite-background-scan 5.6s linear infinite;
+  }
+  .invite-network .invite-tracer {
+    display: inline; fill: none; stroke: #ff7b89; stroke-width: 2;
+    stroke-linecap: round; stroke-dasharray: 4 13 1 82;
+    filter: drop-shadow(0 0 5px #f44a60);
+    animation: invite-background-trail 5s linear infinite;
+  }
+  .invite-network .invite-tracer:nth-of-type(3) { animation-duration: 6.4s; animation-direction: reverse; }
+  .invite-network .invite-tracer:nth-of-type(4) { animation-delay: -2.4s; animation-duration: 6s; }
+  .invite-network .invite-tracer:nth-of-type(5) { animation-delay: -1.1s; animation-direction: reverse; }
+  .invite-network circle { animation-iteration-count: infinite; }
+}
+
+@keyframes invite-background-grid {
+  to { background-position: 0 0, 0 28px, 28px 0; }
+}
+@keyframes invite-background-scan {
+  0% { opacity: 0; background-position: 0 100%; }
+  14%, 79% { opacity: 1; }
+  96%, 100% { opacity: 0; background-position: 0 0; }
+}
+@keyframes invite-background-trail { to { stroke-dashoffset: -100; } }
 </style>
 </head>
 <body>
 <dialog class="invite" aria-labelledby="invite-title">
   <div class="invite-shell">
     <button class="invite-lang" type="button" lang="ar">العربية</button>
-    <svg class="invite-network" viewBox="0 0 700 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <svg class="invite-network" viewBox="0 0 700 600" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 109 84 123 141 22 268 67 84 123 41 263 0 282 M700 198 631 169 567 234 687 340 631 169 652 95 700 63 M0 522 95 474 156 558 239 514 95 474 41 395 0 424 M700 465 631 473 560 556 466 493 631 473 672 556 700 574"/>
       <circle cx="84" cy="123" r="3"/><circle cx="141" cy="22" r="2"/><circle cx="631" cy="169" r="3"/><circle cx="567" cy="234" r="2"/><circle cx="95" cy="474" r="3"/><circle cx="156" cy="558" r="2"/><circle cx="631" cy="473" r="3"/><circle cx="560" cy="556" r="2"/>
+    
+      <path class="invite-tracer" pathLength="100" vector-effect="non-scaling-stroke" d="M0 282 41 263 84 123 141 22 268 67"/>
+      <path class="invite-tracer" pathLength="100" vector-effect="non-scaling-stroke" d="M687 340 567 234 631 169 652 95 700 63"/>
+      <path class="invite-tracer" pathLength="100" vector-effect="non-scaling-stroke" d="M0 424 41 395 95 474 156 558 239 514"/>
+      <path class="invite-tracer" pathLength="100" vector-effect="non-scaling-stroke" d="M466 493 560 556 631 473 672 556 700 574"/>
     </svg>
     <div class="invite-head">
       <small>ChainLink / AASTMT</small>
