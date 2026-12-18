@@ -223,6 +223,41 @@ html[dir="rtl"] .invite-card small { letter-spacing: normal; }
   .invite.is-open .invite-flap, .invite.is-open .invite-seal { visibility: hidden; }
   .invite.is-open .invite-card { opacity: 1; transform: translateY(-85%); }
 }
+[data-feedback-release][hidden], nav a[href="#feedback"][hidden] { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .invite-network path {
+    stroke-dasharray: 1800;
+    animation: network-trace 2.4s cubic-bezier(.2,.55,.4,1) both;
+  }
+  .invite-halo { animation: halo-breathe 3.1s ease-in-out infinite alternate; }
+  .invite:not(.is-opening):not(.is-open) .invite-seal svg {
+    animation: seal-float 2.8s ease-in-out infinite;
+  }
+  .invite.is-opening .invite-card::after, .invite.is-open .invite-card::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(118deg, transparent 41%, #f987972b 50%, transparent 59%) 112% 0 / 300% 100%;
+    animation: invitation-sheen 1s .55s ease-out both;
+  }
+  .invite.is-open .invite-wordmark img, #overview h1 img {
+    animation: wordmark-float 4s ease-in-out infinite;
+  }
+  .invite.is-open .invite-event { animation: invite-reveal .48s .06s ease-out both; }
+  html:has(.invite[open]) #overview h1 img { animation-play-state: paused; }
+  .invitation-dismissed main { animation: invite-reveal .5s ease-out both; }
+}
+
+@keyframes network-trace { from { stroke-dashoffset: 1800; } to { stroke-dashoffset: 0; } }
+@keyframes halo-breathe { from { opacity: .42; transform: scale(.88); } to { opacity: 1; transform: scale(1.08); } }
+@keyframes seal-float { 50% { transform: translateY(-2px); } }
+@keyframes invitation-sheen {
+  0% { background-position: 112% 0; opacity: 0; }
+  24% { opacity: 1; }
+  100% { background-position: -12% 0; opacity: 0; }
+}
+@keyframes wordmark-float {
+  50% { transform: translateY(-5px); filter: drop-shadow(0 4px 10px #ea38574a); }
+}
 </style>
 </head>
 <body>
@@ -269,7 +304,7 @@ html[dir="rtl"] .invite-card small { letter-spacing: normal; }
   </div>
 </dialog>
 
-<header><b>AASTMT <span style="color:#ff454e"> / </span> Computer Science</b><nav><a href="#project">Project</a><a href="#team">Team</a><a href="#feedback">Feedback ↓</a><button id="lang" lang="ar" type="button">العربية</button></nav></header>
+<header><b>AASTMT <span style="color:#ff454e"> / </span> Computer Science</b><nav><a href="#project">Project</a><a href="#team">Team</a><a href="#feedback" hidden>Feedback ↓</a><button id="lang" lang="ar" type="button">العربية</button></nav></header>
 <main><article id="overview">
 <svg focusable="false" viewBox="0 0 500 550" aria-hidden="true"><g stroke="#f43c47" stroke-width=".8" opacity=".47" fill="none"><path d="M28 40L230 110 369 22 466 208 316 288 224 420 402 507 466 208 230 110 316 288 402 507M369 22L316 288 90 345 224 420 230 110"/></g><g fill="#ff525a" style="filter:drop-shadow(0 0 6px red)"><circle cx="230" cy="110" r="4"/><circle cx="369" cy="22" r="4"/><circle cx="466" cy="208" r="4"/><circle cx="316" cy="288" r="4"/><circle cx="224" cy="420" r="4"/><circle cx="402" cy="507" r="4"/><circle cx="90" cy="345" r="4"/></g></svg>
 <small>Graduation Project I Discussion</small>
@@ -282,7 +317,7 @@ html[dir="rtl"] .invite-card small { letter-spacing: normal; }
 <div class="steps"><div><small>01 / Evidence</small><h3>Map the findings</h3><p>Connect applications, accounts and permissions in a graph. Keep each observation linked to its source.</p></div><div><small>02 / Reasoning</small><h3>Assess each link</h3><p>Use a language model to review possible connections and identify assumptions that still need evidence.</p></div><div><small>03 / Validation</small><h3>Check the rules</h3><p>Test each step against explicit requirements. Show reviewers where the evidence holds and where it runs out.</p></div></div>
 <details><summary>How will we evaluate ChainLink?</summary><p>We plan to compare proposed chains with known examples, check for unsupported connections and measure how often valid links are missed. This discussion covers the design and evaluation plan. Testing is still ahead.</p></details></section>
 <section id="team" class="row"><div><small>Arab Academy for Science, Technology &amp; Maritime Transport (AASTMT) / Computer Science</small><h2>Meet the team</h2></div><ul><li>Mohamed Ahmed Ezzat Mohamed Elsayed</li><li>Mahmoud Abdelnaser Ismael Aly</li><li>Mohammed Walid Abdelfatah Gaman</li><li>Abdelrahman Mohamed Mostafa Elnagdy</li><li>Omar Ahmed ElSayed Azab</li></ul></section>
-<section id="feedback"><div><small>Guest feedback</small><h2>How did we do?</h2><p>Rate the discussion and the clarity of our explanation from 1 to 5. You can also suggest one improvement for our next presentation.</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSecz4ONEaa_1II7MZEpF5r43V_6T5ZHIbBszaIg8xDNGp9XJQ/viewform?hl=en">Open Google Form ↗</a></div>
+<section id="feedback" data-feedback-release="2026-12-23T10:30:00+02:00" hidden><div><small>Guest feedback</small><h2>How did we do?</h2><p>Rate the discussion and the clarity of our explanation from 1 to 5. You can also suggest one improvement for our next presentation.</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSecz4ONEaa_1II7MZEpF5r43V_6T5ZHIbBszaIg8xDNGp9XJQ/viewform?hl=en">Open Google Form ↗</a></div>
 </section></main>
 <script>const labels=new Map([["Computer Science", "علوم الحاسب"], ["Project", "المشروع"], ["Team", "الفريق"], ["Feedback ↓", "قول رأيك ↓"], ["Graduation Project I Discussion", "مناقشة مشروع التخرج الاولى"], ["LLM-Assisted Vulnerability Chain Reasoner", "تحليل سلاسل الثغرات بمساعدة نماذج اللغة الكبيرة"], ["Wednesday", "يوم الأربعاء"], ["23 December 2026", "٢٣ ديسمبر ٢٠٢٦"], ["Cairo time", "بتوقيت القاهرة"], ["9:30 AM", "٩:٣٠ الصبح"], ["Venue", "المكان"], ["Room 206", "قاعة ٢٠٦"], ["Project proposal", "فكرة المشروع"], ["How do we check a chain?", "إزاي بنتأكد إن الثغرات مرتبطة ببعض؟"], ["A security report may flag an application issue and an overly broad permission separately. To understand their combined impact, a reviewer needs to know whether the same identity and resources connect them.", "تخيّل إن تقرير الأمان لقى مشكلة في تطبيق، وتقرير تاني لقى إن حساب معيّن عنده صلاحيات زيادة. عشان نفهم الخطر، لازم نعرف هل الحساب ده يقدر يوصل للبيانات اللي المشكلة بتأثّر عليها؟"], ["01 / Evidence", "٠١ / الأدلة"], ["Map the findings", "بنجمع النتائج"], ["Connect applications, accounts and permissions in a graph. Keep each observation linked to its source.", "بنرسم خريطة بتربط التطبيقات بالحسابات والصلاحيات، وبنسجّل كل معلومة جت منين."], ["02 / Reasoning", "٠٢ / التحليل"], ["Assess each link", "بنشوف إيه اللي بيربطهم"], ["Use a language model to review possible connections and identify assumptions that still need evidence.", "نموذج اللغة بيقترح روابط محتملة وبيحدّد إيه اللي لسه محتاج دليل."], ["03 / Validation", "٠٣ / التحقّق"], ["Check the rules", "بنراجع كل خطوة"], ["Test each step against explicit requirements. Show reviewers where the evidence holds and where it runs out.", "بنقارن كل خطوة بشروط واضحة عشان نبيّن لفريق الأمان إيه اللي عليه دليل وإيه اللي لسه مش مؤكّد."], ["How will we evaluate ChainLink?", "هنقيّم ChainLink إزاي؟"], ["We plan to compare proposed chains with known examples, check for unsupported connections and measure how often valid links are missed. This discussion covers the design and evaluation plan. Testing is still ahead.", "هنقارن السلاسل اللي النظام بيقترحها بأمثلة عارفين نتيجتها. هنشوف كام رابط اتقترح من غير دليل، وكام رابط صحيح فات النظام. في المناقشة دي بنعرض التصميم وخطة الاختبار، ولسه هنجرّب النظام بعد كده."], ["Arab Academy for Science, Technology & Maritime Transport (AASTMT) / Computer Science", "الأكاديمية العربية للعلوم والتكنولوجيا والنقل البحري / علوم الحاسب"], ["Meet the team", "اتعرّف على الفريق"], ["Mohamed Ahmed Ezzat Mohamed Elsayed", "محمد احمد عزت محمد السيد"], ["Mahmoud Abdelnaser Ismael Aly", "محمود عبدالناصر اسماعيل"], ["Mohammed Walid Abdelfatah Gaman", "محمد وليد عبدالفتاح جمعان"], ["Abdelrahman Mohamed Mostafa Elnagdy", "عبدالرحمن محمد مصطفي النجدي"], ["Omar Ahmed ElSayed Azab", "عمر احمد السيد عزب"], ["Guest feedback", "قول لنا رأيك"], ["How did we do?", "إيه رأيك في المناقشة؟"], ["Rate the discussion and the clarity of our explanation from 1 to 5. You can also suggest one improvement for our next presentation.", "قيّم المناقشة ووضوح الشرح من ١ لـ ٥. ولو عندك اقتراح للعرض الجاي، اكتبهولنا في آخر الفورم."], ["Open Google Form ↗", "افتح فورم التقييم ↖"], ["Project overview", "فكرة المشروع"], ["ChainLink is a proposed tool for security teams. It connects findings about applications, user accounts and networks to answer one question: could several small weaknesses combine to put sensitive data at risk?", "إحنا بنصمّم ChainLink عشان نساعد فرق الأمن السيبراني تجاوب على سؤال مهم: هل شوية ثغرات بسيطة ممكن مع بعض يعرّضوا بيانات حسّاسة للخطر؟ عشان نعرف، بنربط نتايج فحص التطبيقات والحسابات والشبكات ببعض."], ["A language model suggests possible links. Rules then check each step against the available evidence so a reviewer can see which connections hold and which need more investigation.", "نموذج اللغة بيقترح إزاي الثغرات ممكن تكون مرتبطة. بعدها بنستخدم قواعد واضحة عشان نراجع كل خطوة ونشوف الدليل عليها، وإيه اللي لسه محتاجين نتأكد منه."]]);
 
@@ -359,6 +394,7 @@ inviteLanguage.addEventListener('click', () => toggle.click());
 toggle.addEventListener('click', updateInvitationCopy);
 invite.addEventListener('close', () => {
   clearTimeout(inviteTimer);
+  document.body.classList.add('invitation-dismissed');
   const overview = document.querySelector('#overview h1');
   overview.tabIndex = -1;
   overview.focus({preventScroll: true});
@@ -371,4 +407,30 @@ if (!location.hash && typeof invite.showModal === 'function') {
   invite.querySelector('.invite-wordmark').append(wordmark);
   invite.showModal();
 }
+
+const feedbackSection = document.querySelector('[data-feedback-release]');
+const feedbackNav = document.querySelector('nav a[href="#feedback"]');
+const feedbackRelease = Date.parse(feedbackSection.dataset.feedbackRelease);
+let feedbackTimer;
+
+function updateFeedbackVisibility() {
+  clearTimeout(feedbackTimer);
+  const remaining = feedbackRelease - Date.now();
+  const isOpen = remaining <= 0;
+  const shouldScroll = isOpen && feedbackSection.hidden && location.hash === '#feedback';
+  feedbackSection.hidden = !isOpen;
+  feedbackNav.hidden = !isOpen;
+
+  if (!isOpen) {
+    feedbackTimer = setTimeout(updateFeedbackVisibility, Math.min(remaining, 2147483647));
+  } else if (shouldScroll) {
+    feedbackSection.scrollIntoView();
+  }
+}
+
+updateFeedbackVisibility();
+window.addEventListener('pageshow', updateFeedbackVisibility);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) updateFeedbackVisibility();
+});
 </script></body></html>
