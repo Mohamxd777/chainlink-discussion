@@ -104,9 +104,156 @@ html[dir="rtl"] article > svg { transform: scaleX(-1); }
   .event b:first-child { grid-column: 1 / -1; padding-block-end: 12px; border-block-end: 1px solid #543039; }
   .event b:nth-child(2) { border-inline-start: 0; }
 }
+.invite {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  padding: clamp(12px, 4vw, 28px); border: 0; margin: 0; color: var(--text);
+  background: radial-gradient(ellipse at 50% 52%, #2a1018, #0a090d 64%); overflow: auto;
+}
+.invite[open] { display: grid; }
+html:has(.invite[open]) { overflow: hidden; }
+.invite::backdrop { background: var(--bg); }
+.invite-shell {
+  isolation: isolate; position: relative; overflow: hidden; width: min(780px, 100%);
+  margin: auto; padding: clamp(58px, 8vw, 76px) 14px 23px;
+  border: 1px solid #46262d; border-block-start-color: #b93a47; border-radius: 16px;
+  background: #100d12d9; text-align: center;
+}
+.invite-network {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1;
+  stroke: #a73749; stroke-width: .85; fill: #ff6878; opacity: .5;
+}
+.invite-network path { fill: none; }
+.invite-network circle { filter: drop-shadow(0 0 6px #fa324d); animation: invite-node 2.5s ease-in-out 3 alternate; }
+.invite-network circle:nth-child(odd) { animation-delay: .6s; }
+.invite-lang, .invite-skip, .invite-open, .invite-continue {
+  font: inherit; color: var(--text); cursor: pointer; min-height: 44px;
+}
+.invite-lang {
+  position: absolute; inset-block-start: 12px; inset-inline-end: 12px;
+  border: 1px solid #65303b; border-radius: 6px; background: #24131a; padding: 0 13px;
+}
+.invite-head { min-height: 84px; display: grid; align-content: center; justify-items: center; gap: 8px; }
+.invite h2 { max-width: 22ch; font-size: clamp(1.55rem, 4.4vw, 2.8rem); }
+.invite-stage {
+  direction: ltr; position: relative; display: grid; place-items: end center;
+  width: min(440px, 100%); height: clamp(208px, 77vw, 326px);
+  margin: 0 auto 18px; padding-bottom: 11px; perspective: 850px; cursor: pointer;
+}
+.invite-halo { position: absolute; inset: 6% 0 -16%; background: radial-gradient(ellipse, #d9224739, transparent 63%); pointer-events: none; }
+.invite-envelope {
+  position: relative; width: min(354px, 88%); aspect-ratio: 1.66; border-radius: 9px;
+  border: 1px solid #a44757; background: linear-gradient(155deg, #401723, #1a0e16);
+  box-shadow: 0 16px 45px #000b, 0 0 40px #da304827;
+  animation: invite-arrive .65s cubic-bezier(.22,.72,.29,1) both;
+}
+.invite-envelope > span { position: absolute; inset: 0; border-radius: inherit; }
+.invite-flap {
+  z-index: 4; transform-origin: top; backface-visibility: hidden;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  background: linear-gradient(176deg, #69303e, #31131d 68%);
+}
+.invite-pocket {
+  z-index: 3; clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(148deg, #501f2b, #1c1017 68%);
+}
+.invite-envelope > .invite-seal {
+  z-index: 5; inset: 57% auto auto 50%; transform: translate(-50%, -50%);
+  display: grid; place-items: center; width: clamp(36px, 11vw, 54px); aspect-ratio: 1;
+  border-radius: 50%; background: #a91f3b; border: 1px solid #ff707e; box-shadow: 0 0 24px #e939546e;
+}
+.invite-seal svg { width: 61%; fill: none; stroke: #ffeff1; stroke-width: 2; stroke-linecap: round; }
+.invite-card {
+  position: absolute; z-index: 2; left: 7%; bottom: 8%; width: 86%; height: 88%;
+  border: 1px solid #d05b68; border-radius: 7px; box-shadow: 0 0 24px #fc435555;
+  background: radial-gradient(ellipse at 90% 10%, #421c2a, transparent 65%), #110d13;
+  display: grid; justify-items: center; align-content: center; padding: 8px;
+  opacity: 0;
+}
+.invite-wordmark { width: min(208px, 92%); }
+.invite-wordmark img { display: block; width: 100%; height: auto; }
+.invite-card small { font-size: clamp(.61rem, 2.7vw, .75rem); letter-spacing: .035em; }
+.invite-actions { display: grid; justify-items: center; gap: 3px; }
+.invite-open, .invite-continue {
+  padding: 7px 24px; border: 1px solid #f45366; border-radius: 7px;
+  background: #ae1b37; box-shadow: 0 0 22px #ff345438; font-weight: 700;
+}
+.invite-open:hover, .invite-continue:hover { background: #ce2544; }
+.invite-skip { padding: 0 12px; border: 0; background: transparent; color: var(--muted); font-size: .875rem; }
+.invite-skip:hover { color: var(--text); text-decoration: underline; }
+.invite.is-opening .invite-stage, .invite.is-open .invite-stage { cursor: default; }
+.invite.is-opening .invite-open { visibility: hidden; }
+.invite.is-opening .invite-flap, .invite.is-open .invite-flap { animation: invite-flip .58s ease-in-out forwards; }
+.invite.is-opening .invite-seal, .invite.is-open .invite-seal { animation: invite-unseal .36s ease-in forwards; }
+.invite.is-opening .invite-card, .invite.is-open .invite-card { animation: invite-rise .72s .28s cubic-bezier(.16,.8,.25,1) both; }
+.invite.is-open .invite-head, .invite.is-open .invite-continue { animation: invite-reveal .42s ease-out both; }
+.invite h2:focus { outline: none; }
+.invite-burst { position: absolute; inset: 39% auto auto 50%; pointer-events: none; }
+.invite-burst i {
+  position: absolute; width: 5px; height: 5px; border-radius: 50%;
+  background: #ff7787; box-shadow: 0 0 10px #f4475d; opacity: 0; transform: rotate(var(--angle)) translateX(8px);
+}
+.invite-burst i:nth-child(1) { --angle: 10deg; }
+.invite-burst i:nth-child(2) { --angle: 36deg; }
+.invite-burst i:nth-child(3) { --angle: 128deg; }
+.invite-burst i:nth-child(4) { --angle: 157deg; }
+.invite-burst i:nth-child(5) { --angle: 201deg; }
+.invite-burst i:nth-child(6) { --angle: 233deg; }
+.invite-burst i:nth-child(7) { --angle: 310deg; }
+.invite-burst i:nth-child(8) { --angle: 343deg; }
+.invite.is-opening .invite-burst i, .invite.is-open .invite-burst i { animation: invite-spark .76s .3s ease-out both; }
+@keyframes invite-arrive { from { opacity: 0; transform: translateY(17px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes invite-node { to { opacity: .35; } }
+@keyframes invite-unseal { to { transform: translate(-50%, -50%) scale(1.24); opacity: 0; } }
+@keyframes invite-flip { to { transform: rotateX(174deg); } }
+@keyframes invite-rise {
+  0% { opacity: 0; transform: translateY(5%); }
+  22% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(-51%); }
+}
+@keyframes invite-spark { 20% { opacity: 1; } to { opacity: 0; transform: rotate(var(--angle)) translateX(clamp(65px, 26vw, 176px)); } }
+@keyframes invite-reveal { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+.invite [hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .invite *, .invite.is-opening *, .invite.is-open * { animation: none !important; }
+  .invite.is-open .invite-flap, .invite.is-open .invite-seal { visibility: hidden; }
+  .invite.is-open .invite-card { opacity: 1; transform: translateY(-51%); }
+}
 </style>
 </head>
 <body>
+<dialog class="invite" aria-labelledby="invite-title">
+  <div class="invite-shell">
+    <button class="invite-lang" type="button" lang="ar">العربية</button>
+    <svg class="invite-network" viewBox="0 0 700 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M0 109 84 123 141 22 268 67 84 123 41 263 0 282 M700 198 631 169 567 234 687 340 631 169 652 95 700 63 M0 522 95 474 156 558 239 514 95 474 41 395 0 424 M700 465 631 473 560 556 466 493 631 473 672 556 700 574"/>
+      <circle cx="84" cy="123" r="3"/><circle cx="141" cy="22" r="2"/><circle cx="631" cy="169" r="3"/><circle cx="567" cy="234" r="2"/><circle cx="95" cy="474" r="3"/><circle cx="156" cy="558" r="2"/><circle cx="631" cy="473" r="3"/><circle cx="560" cy="556" r="2"/>
+    </svg>
+    <div class="invite-head">
+      <small>ChainLink / AASTMT</small>
+      <h2 id="invite-title">You have an invitation</h2>
+    </div>
+    <div class="invite-stage" aria-hidden="true">
+      <span class="invite-halo"></span>
+      <div class="invite-envelope">
+        <div class="invite-card"><span class="invite-wordmark"></span><small>Graduation Project I Discussion</small></div>
+        <span class="invite-flap"></span>
+        <span class="invite-pocket"></span>
+        <span class="invite-seal"><svg viewBox="0 0 32 32"><path d="m13 18 6-6m-8 8-1 1a4 4 0 0 1-6-6l6-6a4 4 0 0 1 6 0m5 3 1-1a4 4 0 0 1 6 6l-6 6a4 4 0 0 1-6 0"/></svg></span>
+      </div>
+      <div class="invite-burst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="invite-actions">
+      <button class="invite-open" type="button" autofocus>Open invitation</button>
+      <button class="invite-continue" type="button" hidden>View discussion details</button>
+      <button class="invite-skip" type="button">Skip animation</button>
+    </div>
+    <div class="invite-messages" hidden>
+      <span data-title="closed">You have an invitation</span>
+      <span data-title="open">Congratulations, you’re invited!</span>
+    </div>
+  </div>
+</dialog>
+
 <header><b>AASTMT <span style="color:#ff454e"> / </span> Computer Science</b><nav><a href="#project">Project</a><a href="#team">Team</a><a href="#feedback">Feedback ↓</a><button id="lang" lang="ar" type="button">العربية</button></nav></header>
 <main><article id="overview">
 <svg focusable="false" viewBox="0 0 500 550" aria-hidden="true"><g stroke="#f43c47" stroke-width=".8" opacity=".47" fill="none"><path d="M28 40L230 110 369 22 466 208 316 288 224 420 402 507 466 208 230 110 316 288 402 507M369 22L316 288 90 345 224 420 230 110"/></g><g fill="#ff525a" style="filter:drop-shadow(0 0 6px red)"><circle cx="230" cy="110" r="4"/><circle cx="369" cy="22" r="4"/><circle cx="466" cy="208" r="4"/><circle cx="316" cy="288" r="4"/><circle cx="224" cy="420" r="4"/><circle cx="402" cy="507" r="4"/><circle cx="90" cy="345" r="4"/></g></svg>
@@ -123,6 +270,12 @@ html[dir="rtl"] article > svg { transform: scaleX(-1); }
 <section id="feedback"><div><small>Guest feedback</small><h2>How did we do?</h2><p>Rate the discussion and the clarity of our explanation from 1 to 5. You can also suggest one improvement for our next presentation.</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSecz4ONEaa_1II7MZEpF5r43V_6T5ZHIbBszaIg8xDNGp9XJQ/viewform?hl=en">Open Google Form ↗</a></div>
 </section></main>
 <script>const labels=new Map([["Computer Science", "علوم الحاسب"], ["Project", "المشروع"], ["Team", "الفريق"], ["Feedback ↓", "قول رأيك ↓"], ["Graduation Project I Discussion", "مناقشة مشروع التخرج الأول"], ["LLM-Assisted Vulnerability Chain Reasoner", "تحليل سلاسل الثغرات بمساعدة نماذج اللغة الكبيرة"], ["Wednesday", "يوم الأربعاء"], ["23 December 2026", "٢٣ ديسمبر ٢٠٢٦"], ["Cairo time", "بتوقيت القاهرة"], ["9:30 AM", "٩:٣٠ الصبح"], ["Venue", "المكان"], ["Room 206", "قاعة ٢٠٦"], ["Project proposal", "فكرة المشروع"], ["How do we check a chain?", "إزاي بنتأكد إن الثغرات مرتبطة ببعض؟"], ["A security report may flag an application issue and an overly broad permission separately. To understand their combined impact, a reviewer needs to know whether the same identity and resources connect them.", "تخيّل إن تقرير الأمان لقى مشكلة في تطبيق، وتقرير تاني لقى إن حساب معيّن عنده صلاحيات زيادة. عشان نفهم الخطر، لازم نعرف هل الحساب ده يقدر يوصل للبيانات اللي المشكلة بتأثّر عليها؟"], ["01 / Evidence", "٠١ / الأدلة"], ["Map the findings", "بنجمع النتائج"], ["Connect applications, accounts and permissions in a graph. Keep each observation linked to its source.", "بنرسم خريطة بتربط التطبيقات بالحسابات والصلاحيات، وبنسجّل كل معلومة جت منين."], ["02 / Reasoning", "٠٢ / التحليل"], ["Assess each link", "بنشوف إيه اللي بيربطهم"], ["Use a language model to review possible connections and identify assumptions that still need evidence.", "نموذج اللغة بيقترح روابط محتملة وبيحدّد إيه اللي لسه محتاج دليل."], ["03 / Validation", "٠٣ / التحقّق"], ["Check the rules", "بنراجع كل خطوة"], ["Test each step against explicit requirements. Show reviewers where the evidence holds and where it runs out.", "بنقارن كل خطوة بشروط واضحة عشان نبيّن لفريق الأمان إيه اللي عليه دليل وإيه اللي لسه مش مؤكّد."], ["How will we evaluate ChainLink?", "هنقيّم ChainLink إزاي؟"], ["We plan to compare proposed chains with known examples, check for unsupported connections and measure how often valid links are missed. This discussion covers the design and evaluation plan. Testing is still ahead.", "هنقارن السلاسل اللي النظام بيقترحها بأمثلة عارفين نتيجتها. هنشوف كام رابط اتقترح من غير دليل، وكام رابط صحيح فات النظام. في المناقشة دي بنعرض التصميم وخطة الاختبار، ولسه هنجرّب النظام بعد كده."], ["Arab Academy for Science, Technology & Maritime Transport (AASTMT) / Computer Science", "الأكاديمية العربية للعلوم والتكنولوجيا والنقل البحري / علوم الحاسب"], ["Meet the team", "اتعرّف على الفريق"], ["Mohamed Ahmed Ezzat Mohamed Elsayed", "محمد احمد عزت محمد السيد"], ["Mahmoud Abdelnaser Ismael Aly", "محمود عبدالناصر اسماعيل"], ["Mohammed Walid Abdelfatah Gaman", "محمد وليد عبدالفتاح جمعان"], ["Abdelrahman Mohamed Mostafa Elnagdy", "عبدالرحمن محمد مصطفي النجدي"], ["Omar Ahmed ElSayed Azab", "عمر احمد السيد عزب"], ["Guest feedback", "قول لنا رأيك"], ["How did we do?", "إيه رأيك في المناقشة؟"], ["Rate the discussion and the clarity of our explanation from 1 to 5. You can also suggest one improvement for our next presentation.", "قيّم المناقشة ووضوح الشرح من ١ لـ ٥. ولو عندك اقتراح للعرض الجاي، اكتبهولنا في آخر الفورم."], ["Open Google Form ↗", "افتح فورم التقييم ↖"], ["Project overview", "فكرة المشروع"], ["ChainLink is a proposed tool for security teams. It connects findings about applications, user accounts and networks to answer one question: could several small weaknesses combine to put sensitive data at risk?", "إحنا بنصمّم ChainLink عشان نساعد فرق الأمن السيبراني تجاوب على سؤال مهم: هل شوية ثغرات بسيطة ممكن مع بعض يعرّضوا بيانات حسّاسة للخطر؟ عشان نعرف، بنربط نتايج فحص التطبيقات والحسابات والشبكات ببعض."], ["A language model suggests possible links. Rules then check each step against the available evidence so a reviewer can see which connections hold and which need more investigation.", "نموذج اللغة بيقترح إزاي الثغرات ممكن تكون مرتبطة. بعدها بنستخدم قواعد واضحة عشان نراجع كل خطوة ونشوف الدليل عليها، وإيه اللي لسه محتاجين نتأكد منه."]]);
+
+labels.set('You have an invitation', 'عندك دعوة');
+labels.set('Congratulations, you’re invited!', 'مبروك، دي دعوتك!');
+labels.set('Open invitation', 'افتح الدعوة');
+labels.set('View discussion details', 'شوف تفاصيل المناقشة');
+labels.set('Skip animation', 'تخطّي الحركة');
 const nodes=[],walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
 while(walker.nextNode()){const node=walker.currentNode,key=node.data.trim();if(labels.has(key))nodes.push([node,node.data,node.data.replace(key,labels.get(key))])}
 const toggle=document.querySelector('#lang'),original=document.title;
@@ -138,4 +291,68 @@ try{localStorage.setItem('chainlink-lang',lang)}catch{}
 }
 let lang=new URLSearchParams(location.search).get('lang');
 try{lang=lang||localStorage.getItem('chainlink-lang')}catch{}
-setLanguage(lang==='ar'?'ar':'en');toggle.onclick=()=>setLanguage(document.documentElement.lang==='ar'?'en':'ar');</script></body></html>
+setLanguage(lang==='ar'?'ar':'en');toggle.onclick=()=>setLanguage(document.documentElement.lang==='ar'?'en':'ar');
+const invite = document.querySelector('.invite');
+const inviteTitle = invite.querySelector('#invite-title');
+const inviteOpen = invite.querySelector('.invite-open');
+const inviteContinue = invite.querySelector('.invite-continue');
+const inviteSkip = invite.querySelector('.invite-skip');
+const inviteLanguage = invite.querySelector('.invite-lang');
+const inviteStage = invite.querySelector('.invite-stage');
+const inviteCard = invite.querySelector('.invite-card');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let inviteTimer;
+
+function updateInvitationCopy() {
+  const mode = invite.classList.contains('is-open') ? 'open' : 'closed';
+  inviteTitle.textContent = invite.querySelector(`[data-title="${mode}"]`).textContent;
+  inviteLanguage.textContent = toggle.textContent;
+  inviteLanguage.lang = toggle.lang;
+}
+
+function revealInvitation() {
+  if (!invite.open || !invite.classList.contains('is-opening')) return;
+  clearTimeout(inviteTimer);
+  invite.classList.replace('is-opening', 'is-open');
+  inviteOpen.hidden = true;
+  inviteContinue.hidden = false;
+  inviteSkip.hidden = true;
+  updateInvitationCopy();
+  inviteTitle.tabIndex = -1;
+  inviteTitle.focus({preventScroll: true});
+}
+
+function openInvitation() {
+  if (invite.classList.contains('is-opening') || invite.classList.contains('is-open')) return;
+  invite.classList.add('is-opening');
+  if (reduceMotion.matches) {
+    revealInvitation();
+  } else {
+    inviteTimer = setTimeout(revealInvitation, 1100);
+  }
+}
+
+inviteCard.addEventListener('animationend', (event) => {
+  if (event.animationName === 'invite-rise') revealInvitation();
+});
+inviteOpen.addEventListener('click', openInvitation);
+inviteStage.addEventListener('click', openInvitation);
+inviteContinue.addEventListener('click', () => invite.close());
+inviteSkip.addEventListener('click', () => invite.close());
+inviteLanguage.addEventListener('click', () => toggle.click());
+toggle.addEventListener('click', updateInvitationCopy);
+invite.addEventListener('close', () => {
+  clearTimeout(inviteTimer);
+  const overview = document.querySelector('#overview h1');
+  overview.tabIndex = -1;
+  overview.focus({preventScroll: true});
+});
+
+updateInvitationCopy();
+if (!location.hash && typeof invite.showModal === 'function') {
+  const wordmark = document.querySelector('#overview h1 img').cloneNode();
+  wordmark.alt = '';
+  invite.querySelector('.invite-wordmark').append(wordmark);
+  invite.showModal();
+}
+</script></body></html>
