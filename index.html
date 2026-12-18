@@ -136,7 +136,7 @@ html:has(.invite[open]) { overflow: hidden; }
 .invite h2 { max-width: 22ch; font-size: clamp(1.55rem, 4.4vw, 2.8rem); }
 .invite-stage {
   direction: ltr; position: relative; display: grid; place-items: end center;
-  width: min(440px, 100%); height: clamp(208px, 77vw, 326px);
+  width: min(440px, 100%); height: clamp(225px, 82vw, 398px);
   margin: 0 auto 18px; padding-bottom: 11px; perspective: 850px; cursor: pointer;
 }
 .invite-halo { position: absolute; inset: 6% 0 -16%; background: radial-gradient(ellipse, #d9224739, transparent 63%); pointer-events: none; }
@@ -166,12 +166,17 @@ html:has(.invite[open]) { overflow: hidden; }
   position: absolute; z-index: 2; left: 7%; bottom: 8%; width: 86%; height: 88%;
   border: 1px solid #d05b68; border-radius: 7px; box-shadow: 0 0 24px #fc435555;
   background: radial-gradient(ellipse at 90% 10%, #421c2a, transparent 65%), #110d13;
-  display: grid; justify-items: center; align-content: center; padding: 8px;
+  display: grid; justify-items: center; align-content: start; gap: 3px; padding: clamp(5px, 1.6vw, 12px) 6px;
   opacity: 0;
 }
-.invite-wordmark { width: min(208px, 92%); }
+.invite-wordmark { width: min(clamp(112px, 39vw, 170px), 84%); }
 .invite-wordmark img { display: block; width: 100%; height: auto; }
-.invite-card small { font-size: clamp(.61rem, 2.7vw, .75rem); letter-spacing: .035em; }
+.invite-card small { font-size: clamp(.58rem, 2.45vw, .75rem); letter-spacing: .025em; }
+.invite-event { color: var(--text); font: 650 clamp(.74rem, 3.15vw, .95rem)/1.42 system-ui, sans-serif; }
+.invite-event-line { display: flex; justify-content: center; gap: 9px; margin-block-start: 2px; }
+.invite-event-line span { border-inline-start: 1px solid #9d4354; padding-inline-start: 9px; }
+html[dir="rtl"] .invite-card { direction: rtl; }
+html[dir="rtl"] .invite-card small { letter-spacing: normal; }
 .invite-actions { display: grid; justify-items: center; gap: 3px; }
 .invite-open, .invite-continue {
   padding: 7px 24px; border: 1px solid #f45366; border-radius: 7px;
@@ -208,7 +213,7 @@ html:has(.invite[open]) { overflow: hidden; }
 @keyframes invite-rise {
   0% { opacity: 0; transform: translateY(5%); }
   22% { opacity: 1; }
-  100% { opacity: 1; transform: translateY(-51%); }
+  100% { opacity: 1; transform: translateY(-85%); }
 }
 @keyframes invite-spark { 20% { opacity: 1; } to { opacity: 0; transform: rotate(var(--angle)) translateX(clamp(65px, 26vw, 176px)); } }
 @keyframes invite-reveal { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
@@ -216,7 +221,7 @@ html:has(.invite[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .invite *, .invite.is-opening *, .invite.is-open * { animation: none !important; }
   .invite.is-open .invite-flap, .invite.is-open .invite-seal { visibility: hidden; }
-  .invite.is-open .invite-card { opacity: 1; transform: translateY(-51%); }
+  .invite.is-open .invite-card { opacity: 1; transform: translateY(-85%); }
 }
 </style>
 </head>
@@ -232,13 +237,23 @@ html:has(.invite[open]) { overflow: hidden; }
       <small>ChainLink / AASTMT</small>
       <h2 id="invite-title">You have an invitation</h2>
     </div>
-    <div class="invite-stage" aria-hidden="true">
+    <div class="invite-stage">
       <span class="invite-halo"></span>
       <div class="invite-envelope">
-        <div class="invite-card"><span class="invite-wordmark"></span><small>Graduation Project I Discussion</small></div>
+        <div class="invite-card" aria-hidden="true">
+          <span class="invite-wordmark"></span>
+          <small>Graduation Project I Discussion</small>
+          <div class="invite-event">
+            <time datetime="2026-12-23">23 December 2026</time>
+            <div class="invite-event-line">
+              <time datetime="2026-12-23T09:30:00+02:00">9:30 AM</time>
+              <span>Room 206</span>
+            </div>
+          </div>
+        </div>
         <span class="invite-flap"></span>
         <span class="invite-pocket"></span>
-        <span class="invite-seal"><svg viewBox="0 0 32 32"><path d="m13 18 6-6m-8 8-1 1a4 4 0 0 1-6-6l6-6a4 4 0 0 1 6 0m5 3 1-1a4 4 0 0 1 6 6l-6 6a4 4 0 0 1-6 0"/></svg></span>
+        <span class="invite-seal" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m13 18 6-6m-8 8-1 1a4 4 0 0 1-6-6l6-6a4 4 0 0 1 6 0m5 3 1-1a4 4 0 0 1 6 6l-6 6a4 4 0 0 1-6 0"/></svg></span>
       </div>
       <div class="invite-burst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
@@ -314,6 +329,7 @@ function revealInvitation() {
   if (!invite.open || !invite.classList.contains('is-opening')) return;
   clearTimeout(inviteTimer);
   invite.classList.replace('is-opening', 'is-open');
+  inviteCard.removeAttribute('aria-hidden');
   inviteOpen.hidden = true;
   inviteContinue.hidden = false;
   inviteSkip.hidden = true;
