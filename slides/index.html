@@ -382,14 +382,14 @@ mark { background: none; color: var(--ok); }
 .cold li:nth-child(3){--j:2}
 .cold li:nth-child(4){--j:3}
 .cold li:nth-child(5){--j:4}
-@media(prefers-reduced-motion:no-preference){.cold.active h1[data-only="2"].on{transition-delay:.5s}}</style>
-<style>
-.cold.active[data-at="2"] h1.on{animation:holdQuestion .36s ease-in 3.9s forwards}
+@media(prefers-reduced-motion:no-preference){.cold.active h1[data-only="2"].on{transition-delay:.5s}}
+.cold.active[data-at="2"] h1.on{animation:holdQuestion .36s ease-in 3.9s forwards!important}
 .cold .hint{position:absolute;top:50%;left:0;width:100%;text-align:center;font-size:84px;font-weight:720;line-height:1.12;letter-spacing:-.025em;opacity:0;transform:translateY(-42%);transition:opacity .2s ease}
-.cold.active[data-at="2"] .hint{opacity:1;transform:translateY(-50%);transition:opacity .48s ease 4.28s,transform .55s var(--ease) 4.28s}
+.cold.active[data-at="2"] .hint{opacity:1;transform:translateY(-50%);transition:opacity .48s ease 4.28s,transform .55s var(--ease) 4.28s!important}
 @keyframes holdQuestion{to{opacity:0;transform:translateY(-20px)}}
 @media(prefers-reduced-motion:reduce){.cold.active[data-at="2"] h1.on{animation:holdQuestion 1ms 3.9s forwards!important}.cold.active[data-at="2"] .hint{transition:opacity 1ms 4s!important}}
-</style></head>
+</style>
+</head>
 <body>
 <div class="deck-viewport"><main class="deck-stage" id="deckStage">
 <canvas id="world" aria-hidden="true"></canvas>
